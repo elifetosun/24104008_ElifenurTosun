@@ -1,14 +1,14 @@
 /*
- * Ders:        Bilgi Güvenliði ve Siber Güvenlik Temelleri
+ * Ders:        Bilgi GÃ¼venliÄŸi ve Siber GÃ¼venlik Temelleri
  * Proje No:    29 - AES ShiftRows ve InvShiftRows
- * Öðrenci:     Elife Nur Tosun
- * Öðrenci No:  24104008
- * Bölüm:       Biliþim Sistemleri ve Teknolojileri
+ * Ã–ÄŸrenci:     Elifenur Tosun
+ * Ã–ÄŸrenci No:  24104008
+ * BÃ¶lÃ¼m:       BiliÅŸim Sistemleri ve Teknolojileri
  *
- * Açýklama:
- * - AES State 4x4 matrisini (column-major) kullanýr.
- * - ShiftRows ve InvShiftRows iþlemlerini uygular.
- * - Testler ve örnek çýktý üretir.
+ * AÃ§Ä±klama:
+ * - AES State 4x4 matrisini (column-major) kullanÄ±r.
+ * - ShiftRows ve InvShiftRows iÅŸlemlerini uygular.
+ * - Testler ve Ã¶rnek Ã§Ä±ktÄ± Ã¼retir.
  */
 
 #include <stdio.h>
@@ -20,8 +20,8 @@
 
 #define AES_BLOCK_SIZE 16
 
-/* AES state: state[row][col], fakat bellekte 16 byte olarak tutacaðýz.
-   AES standardýnda 16 byte -> state þu þekilde yerleþir (column-major):
+/* AES state: state[row][col], fakat bellekte 16 byte olarak tutacaÄŸÄ±z.
+   AES standardÄ±nda 16 byte -> state ÅŸu ÅŸekilde yerleÅŸir (column-major):
    state[r][c] = in[r + 4*c]
 */
 
@@ -89,7 +89,7 @@ static void print_bytes(const uint8_t b[AES_BLOCK_SIZE], const char *title) {
     printf("\n");
 }
 
-/* 32 hex char (veya araya boþluk koyulmuþ) -> 16 byte parse */
+/* 32 hex char (veya araya boÅŸluk koyulmuÅŸ) -> 16 byte parse */
 static int hexval(int ch) {
     if ('0' <= ch && ch <= '9') return ch - '0';
     if ('a' <= ch && ch <= 'f') return 10 + (ch - 'a');
@@ -125,13 +125,13 @@ static void rand_bytes(uint8_t b[16]) {
 }
 
 /*
-   AES standardý olan FIPS-197 dokümanýndaki resmi test verilerini kullanarak
-   kodun doðruluðunu kontrol ediyoruz.
+   AES standardÄ± olan FIPS-197 dokÃ¼manÄ±ndaki resmi test verilerini kullanarak
+   kodun doÄŸruluÄŸunu kontrol ediyoruz.
 
    Girdi (bytes):
    63 CA B7 04  09 53 D0 51  CD 60 E0 E7  BA 70 E1 8C
 
-   ShiftRows sonrasý (bytes):
+   ShiftRows sonrasÄ± (bytes):
    63 53 E0 8C  09 60 E1 04  CD 70 B7 51  BA CA D0 E7
 */
 static int self_test_known_vector(void) {
@@ -159,11 +159,11 @@ static int self_test_known_vector(void) {
         return 0;
     }
 
-    /* inverse testi: geri dönebiliyor mu? */
+    /* inverse testi: geri dÃ¶nebiliyor mu? */
     aes_inv_shiftrows(st);
     state_to_bytes(st, out);
     if (!bytes_equal(out, in)) {
-        printf("[HATA] InvShiftRows geri döndürme testi basarisiz!\n");
+        printf("[HATA] InvShiftRows geri dÃ¶ndÃ¼rme testi basarisiz!\n");
         return 0;
     }
 
